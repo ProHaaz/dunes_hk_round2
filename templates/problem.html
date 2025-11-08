@@ -1,0 +1,586 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% if not user.is_authenticated %}
+    <meta http-equiv="refresh" content="0; url=/">
+    {% endif %}
+
+    {% load static %}
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q{{q_no}} | Dunes Hackathon</title>
+
+    <link rel="stylesheet" href="{% static 'codemirror//codemirror.css' %}">
+	<link rel="stylesheet" href="{% static 'codemirror//gruvbox-dark.css' %}">
+	<script src="{% static 'codemirror//codemirror.js' %}"></script>
+	<script src="{% static 'codemirror//python.js' %}"></script>
+	<script src="{% static 'codemirror//autoclosebrackets.js' %}"></script>
+	<script src="{% static 'codemirror//matchbrackets.js' %}"></script>
+	<script src="{% static 'codemirror//codefold.js' %}"></script>
+    
+    <link rel="stylesheet" href="{% static 'problem.css' %}">
+
+
+    <style>
+        body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #000;  
+    background-color: #f0f0f0;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 10px 20px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.5s ease;
+}
+
+
+::-webkit-scrollbar {
+    width: 10px;
+    background-color: gray;
+}
+
+::-webkit-scrollbar-button {
+    background-color: #424242;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #7b7b7b;
+    border-radius: 1em;
+}
+
+::-webkit-scrollbar-track {
+    background-color: #424242;
+}
+
+#Logo {
+    width: 50px;
+    height: auto;
+}
+
+.section1 {
+    display: flex;
+    align-items: center;
+}
+
+/* .chevron {
+    margin-left: 30px;
+}
+
+.problem-list {
+    margin-left: 10px;
+    padding: 5px;
+}
+
+.nb-1 {
+    margin-right: 10px;
+    padding: 5px;
+}
+
+.nb-2 {
+    padding: 5px;
+}
+
+.chevron button {
+    font-size: 1rem;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    color: black;
+    transition: color 0.5s ease;
+}
+
+.chevron:hover {
+    background-color: rgba(0, 0, 0, 0.3);
+    padding: 15px 0px;
+    border-radius: 10px;
+}
+
+.problem-list:hover {
+    background-color: rgba(0, 0, 0, 0.4);
+    border-radius: 5px;
+}
+
+.nb-1:hover {
+    background-color: rgba(0, 0, 0, 0.4);
+    border-radius: 0px 5px 5px 0px;
+}
+
+.nb-2:hover {
+    background-color: rgba(0, 0, 0, 0.4);
+    border-radius: 5px 0px 0px 5px;
+} */
+
+.chevron {
+    margin-left: 20px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-radius: 1em;
+    background: transparent;
+    padding: .2em;
+    transition: .2s ease-in-out;
+}
+
+.fa-chevron-right, .fa-chevron-left {
+    margin: .5em 1em .5em 1em;
+    background-color: transparent;
+}
+
+button {
+    border: none;
+    outline: none;
+    cursor: pointer;
+}
+
+.nxt-bck {
+    height: 100%;
+    background-color: transparent;
+    transition: .2s ease-in-out;
+}
+
+.nb-1 {
+    padding: 6px 10px 7px 14px;
+    border-top-right-radius: 1em;
+    border-bottom-right-radius: 1em;
+}
+
+.nb-2 {
+    padding: 6px 14px 7px 10px;
+    border-top-left-radius: 1em;
+    border-bottom-left-radius: 1em;
+}
+
+.problem-list {
+    font-size: .8em;
+    height: 100%;
+    padding: .5em 1em .5em 1em;
+    border-top-left-radius: .95em;
+    border-bottom-left-radius: .95em;
+    margin-left: 0.1em;
+    background-color: transparent;
+    transition: .2s ease-in-out;
+}
+
+i {
+    background-color: transparent;
+}
+
+.chevron:hover {
+    background-color:rgba(0, 0, 0, 0.2);
+}
+
+.problem-list:hover {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+.nxt-bck:hover {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+#c {
+    font-size: xx-large;
+    font-weight: 600;
+    color: #C23B22;  
+}
+
+.section2 .header-btn {
+    background-color: #6a0dad;
+    color: #fff;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 10px;
+    transition: background-color 0.5s ease;
+}
+
+.section2 .header-btn:hover {
+    background-color: #a32cc4;
+}
+
+.body {
+    display: flex;
+    justify-content: space-around;
+    padding: 20px;
+    margin: 10px;
+}
+
+.desc, .code_res {
+    width: 45%;
+}
+
+.desc-heading {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.desc-heading h3 {
+    margin-top: 0%;
+    margin-bottom: 0%;
+    margin-left: 10px;
+    font-size: 1.5rem;
+    color: #bb86fc;
+}
+
+.emoji {
+    font-size: 1.5rem;
+}
+
+.qstn {
+    font-size: 1.8rem;
+    color: #000;
+    margin-bottom: 10px;
+}
+
+.example {
+    background-color: #fafafa;
+    padding: 10px;
+    border-left: 4px solid #6a0dad;
+    margin-bottom: 15px;
+}
+
+.code {
+    background-color: #2d2d2d;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 2em;
+}
+
+textarea {
+    width: 100%;
+    background-color: #2d2d2d;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    font-family: monospace;
+}
+
+textarea.output {
+    background-color: #1e1e1e;
+    color: #ff5555;
+    resize: none;
+    min-height: 100px;
+}
+
+body.dark {
+    background-color: #121212;
+    color: white;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+body.dark .content body{
+    background-color: #121212;
+    color: white;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+body.dark header {
+    background-color: rgba(50, 50, 50, 0.7);
+    transition: background-color 0.5s ease;
+}
+
+body.dark .section2 .header-btn {
+    background-color: #bb86fc;
+    transition: background-color 0.5s ease;
+}
+
+body.dark .section2 .header-btn:hover {
+    background-color: #6a0dad;
+}
+
+body.dark .qstn, body.dark .desc-heading h3 {
+    color: #bb86fc;
+}
+
+body.dark .example {
+    background-color: #1e1e1e;
+}
+
+body.dark textarea {
+    background-color: #1e1e1e;
+}
+
+body.dark textarea.output {
+    background-color: rgba(50, 50, 50, 0.7);
+    color: #ff6f6f;
+}
+
+#theme-toggle {
+    background-color: rgba(255, 255, 255, 0.7);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #000;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+body.dark #theme-toggle {
+    background-color: rgba(50, 50, 50, 0.7);
+    color: white;
+}
+
+/* body.dark .chevron button {
+    color: white;
+    transition: color 0.5s ease;
+}
+
+body.dark .chevron:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    padding: 15px 0px;
+    border-radius: 10px;
+    transition: background-color 0.5s ease;
+}
+
+body.dark .problem-list:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+    border-radius: 5px;
+}
+
+body.dark .nb-1:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+    border-radius: 0px 5px 5px 0px;
+}
+
+body.dark .nb-2:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+    border-radius: 5px 0px 0px 5px;
+} */
+
+
+
+
+body.dark .chevron {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-radius: 1em;
+    background: transparent;
+    transition: .2s ease-in-out;
+}
+
+body.dark .fa-chevron-right,body.dark  .fa-chevron-left {
+    margin: .5em 1em .5em 1em;
+    background-color: transparent;
+}
+
+
+body.dark .nxt-bck {
+    height: 100%;
+    background-color: transparent;
+    transition: .2s ease-in-out;
+}
+
+body.dark .nb-1 {
+    padding: 6px 10px 7px 14px;
+    border-top-right-radius: 1em;
+    border-bottom-right-radius: 1em;
+}
+
+body.dark .nb-2 {
+    padding: 6px 14px 7px 10px;
+    border-top-left-radius: 1em;
+    border-bottom-left-radius: 1em;
+}
+
+
+
+body.dark .problem-list {
+    color: #ffffff;
+    font-size: .8em;
+    height: 100%;
+    padding: .5em 1em .5em 1em;
+    border-top-left-radius: .95em;
+    border-bottom-left-radius: .95em;
+    margin-left: 0.1em;
+    background-color: transparent;
+    transition: .2s ease-in-out;
+}
+
+
+
+body.dark .chevron:hover {
+    background-color: rgb(56, 56, 56);
+}
+
+body.dark .problem-list:hover {
+    background-color: #595959;
+}
+
+body.dark .nxt-bck:hover {
+    background-color: #595959;
+}
+
+
+    </style>
+
+    <script>
+
+
+        function appendHTML(htmlString) {
+
+            const convertStringToHTML = htmlString => {
+                const parser = new DOMParser();
+                const html = parser.parseFromString(htmlString, 'text/html');
+
+                return html.body;
+            }
+
+            const qd = convertStringToHTML(htmlString);
+
+            var div = document.getElementById('content');
+
+            div.appendChild(qd);
+        }
+
+        window.onload = function() {
+            var h_d = `{% autoescape off %}{{ h_d }}{% endautoescape %}`;
+            appendHTML(h_d);
+        }
+    </script>
+
+</head>
+<body>
+    <form action="{% url 'problems:q' q_no %}" method="post">
+        {% csrf_token %}
+        <header>
+            <div class="section1">
+                <img src="{% static 'assets/dunes logo.png' %}" alt="Dunes Hackathon Logo" id="Logo">
+        
+                
+                <div class="chevron">
+                    <button class="problem-list" formaction="/problems_list/" formmethod="post">Back to Problem List</button>
+
+                    {% if q_no == 1 %}
+                    <a class="nxt-bck nb-2" href="{% url 'problems:q' no_of_q %}" ><img id="left_arrow" src="{% static 'assets/left_arrow_black.png' %}" alt=""></a>
+                    {% else %}
+                    <a class="nxt-bck nb-2" href="{% url 'problems:q' prev_q %}"><img id="left_arrow" src="{% static 'assets/left_arrow_black.png' %}" alt=""></a>
+                    {% endif %}
+
+                    {% if q_no == no_of_q %}
+                    <a class="nxt-bck nb-1" href="{% url 'problems:q' 1 %}" ><img id="right_arrow" src="{% static 'assets/right_arrow_black.png' %}" alt=""></a>
+                    {% else %}
+                    <a class="nxt-bck nb-1" href="{% url 'problems:q' next_q %}" ><img id="right_arrow" src="{% static 'assets/right_arrow_black.png' %}" alt=""></a>
+                    {% endif %}
+
+    
+                </div>
+
+            </div>
+            <h1 id="c">{{ accepted }}</h1>
+            <div class="section2">
+                <button class="header-btn save" formaction="{% url 'problems:save' q_no %}">💾 Save</button>
+                <button class="header-btn run" formaction="{% url 'problems:runcode' q_no %}">▶️ Run</button>
+                <button class="header-btn sub" formaction="{% url 'problems:submit' q_no %}">☁️ Submit</button>
+            </div>
+            <button id="theme-toggle">🌙</button> 
+        </header>
+    
+        <div class="body">
+            <div class="desc">
+                <div class="desc-heading">
+                    <span class="emoji blue">📄</span>
+                    <h3>Description</h3>
+                </div>
+                
+                <div class="content" id="content">
+
+                </div>
+            </div>
+        
+            <div class="code_res">
+                <div class="code">
+                    <div class="desc-heading">
+                        <span class="emoji green">💻</span>
+                        <h3>Code</h3>
+                    </div>
+                    <textarea name="codearea" id="codearea" rows="5">{{ code }}</textarea>
+                </div>
+                <div class="result">
+                    <div class="desc-heading">
+                        <span class="emoji green">🐛</span>
+                        <h3>Test Result</h3>
+                    </div>
+                    <textarea id="output" name="output" class="output" disabled>{{output}}</textarea>
+                </div>
+            </div>
+        </div>
+    
+    </form>
+
+    <script>
+        var codeEditor = CodeMirror.fromTextArea(document.getElementById("codearea"), {
+            mode: "python",
+            lineNumbers: true,
+            indentUnit: 4,
+            extraKeys: { Tab: "indentMore", "Shift-Tab": "indentLess" },
+            autoCloseBrackets: true,
+            matchBrackets: true,
+            theme: "gruvbox-dark",
+            foldOptions: true,
+        });
+
+        codeEditor.setSize("100%","55vh");
+
+
+        var c = document.getElementById('c');
+        if (c.innerHTML == 'Solved!!' || c.innerHTML == 'Already Solved!!' || c.innerHTML == 'Code saved successfully'){
+            c.style.color = "#77dd77";
+        }
+        else if (c.innerHTML == 'Incorrect'){
+            c.style.color = "#C23B22";
+        }
+
+
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        
+
+        var left_arrow = document.getElementById('left_arrow');
+        var right_arrow = document.getElementById('right_arrow');
+
+
+        function setTheme(theme) {
+            if (theme === 'dark') {
+                body.classList.add('dark');
+                themeToggle.innerText = '☀️'; 
+                left_arrow.src = "{% static 'assets/left_arrow_white.png' %}";
+                right_arrow.src = "{% static 'assets/right_arrow_white.png' %}";
+
+            } else {
+                body.classList.remove('dark');
+                themeToggle.innerText = '🌙';
+
+            }
+        }
+
+
+        const storedTheme = localStorage.getItem('theme') || 'light';
+        setTheme(storedTheme);
+
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = body.classList.contains('dark') ? 'dark' : 'light';
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+
+            setTheme(newTheme);
+            localStorage.setItem('theme', newTheme);
+        });
+    </script>
+</body>
+</html>

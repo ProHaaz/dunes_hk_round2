@@ -1,0 +1,479 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% if not started %}
+    <meta http-equiv="refresh" content="5">
+    {% endif %}
+    {% if not user.is_authenticated %}
+    <meta http-equiv="refresh" content="0; url=/">
+    {% endif %}
+    <title>Problem List | Dunes Hackathon</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+    {% if user.is_authenticated %}
+        {% if started %}
+            <header>
+                <nav>
+                    <ul class="nav-left">
+                        <li><img src="{% static 'assets/dunes logo.png' %}" alt="dunes logo"></li>
+                        <li><a href="#">Dunes Hackathon</a></li>
+                        <li><a href="/problems_list/">Problem List</a></li>
+                        <li><a href="/leaderboard/">Leaderboard</a></li>
+                    </ul>
+                    <ul class="nav-right">
+                        <li><a href="#" class="disabled">Score: {{ score }}</a></li>
+                        <li class="dropdown">
+                            <a href="#" style="color: black;">Hi {{ username }} <span><img src="{% static 'assets/dropdown icon.png' %}" alt="dropdown" class="dropdown-icon">
+                            </span></a>
+                            <ul class="dropdown-content">
+                                <li><a href="{% url 'accounts:logout' %}">Logout</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+            </header>
+            <main>
+                <div class="timer">
+                    <h1 id="countdown">{{ data.hours|stringformat:"02d" }} : {{ data.minutes|stringformat:"02d" }} : {{ data.seconds|stringformat:"02d" }}</h1>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Question</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in q_titles %}
+                        <tr>
+                            {% if contestant.questionsAnswered.forloop.counter %}
+                            <td><img src="{% static 'assets/solved.png' %}" alt="" class="status-icon">{{ contestant.questionsAnswered.forloop.counter }}</td>
+                            {% else %}
+                            <td><img src="{% static 'assets/wrong.png' %}" alt="" class="status-icon"></td>
+                            {% endif %}
+                            <td><a href="{% url 'problems:q' forloop.counter %}" style="text-decoration: none; color: white;">{{i}}</a></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </main>
+        {% else %}
+        <div class="waiting">
+            Waiting...
+        </div>
+        {% endif %}
+    {% endif %}
+
+    <script>
+        // Function to update the countdown timer
+        function updateTimer() {
+            var hours = parseInt(document.getElementById('countdown').textContent.split(':')[0]);
+            var minutes = parseInt(document.getElementById('countdown').textContent.split(':')[1]);
+            var seconds = parseInt(document.getElementById('countdown').textContent.split(':')[2]);
+
+            if (seconds > 0) {
+                seconds--;
+            } else {
+                if (minutes > 0) {
+                    minutes--;
+                    seconds = 59;
+                } else {
+                    if (hours > 0) {
+                        hours--;
+                        minutes = 59;
+                        seconds = 59;
+                    } else {
+                        // timer reach zero
+                    }
+                }
+            }
+
+            // Update the timer display
+            document.getElementById('countdown').textContent =
+                (hours < 10 ? '0' : '') + hours + ' : ' +
+                (minutes < 10 ? '0' : '') + minutes + ' : ' +
+                (seconds < 10 ? '0' : '') + seconds;
+        }
+
+        // Update the timer every second
+        setInterval(updateTimer, 1000);
+    </script>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {% if not user.is_authenticated %}
+    <meta http-equiv="refresh" content="0; url=/">
+    {% endif %}
+
+    {% if not started %}
+    <meta http-equiv="refresh" content="0; url=/waiting/">
+    {% endif %}
+
+    <title>Problem List | Dunes Hackathon</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'problem_list.css' %}">
+
+    <style>
+        body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #000;
+    height: 100vh;
+    transition: background 0.3s ease, color 0.3s ease;
+    background-color: white; 
+}
+
+body.dark {
+    background-color: black; 
+    color: white; 
+}
+
+header {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.nav-left {
+    flex: 0 0 auto; 
+    margin-left: 10px; 
+    margin-right: 10.938vw;
+}
+
+.logo {
+    width: 50px;
+    height: auto;
+}
+
+.nav-center {
+    flex: 1; 
+    display: flex;
+    justify-content: center;
+    align-self: center;
+}
+
+.page-title {
+    font-size: 2rem;
+    color: #6a0dad; 
+    margin: 0; 
+    padding-left: 30px; 
+}
+
+body.dark .page-title {
+    color: #bb86fc; 
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 10px; 
+}
+
+.team-info {
+    margin-right: 20px;
+
+}
+
+#theme-toggle {
+    background-color: rgba(255, 255, 255, 0.7);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #000;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+body.dark #theme-toggle {
+    background-color: rgba(50, 50, 50, 0.7);
+    color: white;
+}
+
+main {
+    text-align: center;
+}
+
+.timer h1 {
+    font-size: 3rem;
+    color: #6a0dad;
+}
+
+body.dark .timer h1 {
+    color: #bb86fc; 
+}
+
+table {
+    width: 80%;
+    margin: 2rem auto;
+    border-collapse: collapse;
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    color: #000;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+th, td {
+    padding: 15px;
+    text-align: center; 
+    border-bottom: 1px solid #000;  
+    transition: border-color 0.3s ease;
+}
+
+th {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #6a0dad;
+}
+
+td {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+body.dark th, body.dark td {
+    color: white;  
+    border-color: white; 
+}
+
+body.dark th {
+    background-color: rgba(50, 50, 50, 0.1);
+    color: #bb86fc; 
+}
+
+body.dark td {
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.status-icon {
+    width: 20px;
+    height: 20px;
+}
+
+
+.table-link {
+    color: inherit; 
+    text-decoration: none; 
+}
+
+.table-link:hover {
+    color: #6a0dad; 
+}
+
+h1.page-title{
+    margin-left: 6.9%;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropbtn {
+    background: none; 
+    border: none;
+    color: inherit; 
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0; 
+    margin-left: 10px; 
+    transition: color 0.3s; 
+}
+
+body.dark .dropbtn {
+    color: white; 
+}
+
+.qn{
+    text-align: left;
+    padding-left: 15%;
+}
+
+.qn-name{
+    text-align: left;
+    padding-left: 15%;
+}
+
+
+.status{
+    text-align: right;
+    padding-left: 6%;
+}
+
+.status-icon{
+    text-align: right;
+    padding-left: 7%;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: rgba(255, 255, 255, 0.9);
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+    left: 50%; 
+    transform: translateX(-50%); 
+}
+
+.dropdown:hover .dropdown-content {
+    display: block; 
+}
+
+.dropdown-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+}
+
+.dropdown-content a:hover {
+    background-color: #f1f1f1; 
+}
+
+body.dark .dropdown-content a {
+    color: white; 
+}
+
+body.dark .dropdown-content {
+    background-color: rgba(50, 50, 50, 0.9); 
+}
+
+    </style>
+
+</head>
+<body>
+    <header>
+    <div class="nav-container">
+        <div class="nav-left">
+            <img src="{% static 'assets/dunes logo.png' %}" alt="dunes logo" class="logo">
+        </div>
+        <div class="nav-center">
+            <h1 class="page-title">Problem List</h1>
+        </div>
+        <div class="nav-right">
+            <div class="team-info">
+                <span>Hi {{ username }}</span>
+                <span style="padding-left: 10px;"><b>Score:</b> {{score}}</span>
+                <div class="dropdown">
+                    <button class="dropbtn">⤵️</button>
+                    <div class="dropdown-content">
+                        <a href="{% url 'accounts:logout' %}">Logout</a>
+                    </div>
+                </div>
+            </div>
+            <button id="theme-toggle">Toggle</button>
+        </div>
+    </div>
+</header>
+
+
+    <main>
+        <div class="timer">
+            <h1 id="countdown">{{ data.hours|stringformat:"02d" }} : {{ data.minutes|stringformat:"02d" }} : {{ data.seconds|stringformat:"02d" }}</h1>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    
+                    <th class="status">Status</th>
+                    <th class="qn">Question</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in q_titles %}
+                <tr>
+                    {% load index %}
+                    {% if qs|index:forloop.counter0 %}
+                    <td class="status-icon">✔️</td>
+                    {% else %}
+                    <td class="status-icon">❌</td>
+                    {% endif %}
+                    <td class="qn-name"><a class="table-link"  href="{% url 'problems:q' forloop.counter %}">{{i}}</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div><br><br></div>
+    </main>
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+
+        function setTheme(theme) {
+            if (theme === 'dark') {
+                body.classList.add('dark');
+                themeToggle.innerText = '☀️'; 
+            } else {
+                body.classList.remove('dark');
+                themeToggle.innerText = '🌙'; 
+            }
+        }
+
+
+        const storedTheme = localStorage.getItem('theme') || 'light';
+        setTheme(storedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = body.classList.contains('dark') ? 'dark' : 'light';
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+     
+            setTheme(newTheme);
+            localStorage.setItem('theme', newTheme);
+        });
+
+        function updateTimer() {
+            var hours = parseInt(document.getElementById('countdown').textContent.split(':')[0]);
+            var minutes = parseInt(document.getElementById('countdown').textContent.split(':')[1]);
+            var seconds = parseInt(document.getElementById('countdown').textContent.split(':')[2]);
+
+            if (seconds > 0) {
+                seconds--;
+            } else {
+                if (minutes > 0) {
+                    minutes--;
+                    seconds = 59;
+                } else {
+                    if (hours > 0) {
+                        hours--;
+                        minutes = 59;
+                        seconds = 59;
+                    }
+                }
+            }
+
+            document.getElementById('countdown').textContent =
+                (hours < 10 ? '0' : '') + hours + ' : ' +
+                (minutes < 10 ? '0' : '') + minutes + ' : ' +
+                (seconds < 10 ? '0' : '') + seconds;
+        }
+
+        setInterval(updateTimer, 1000);
+    </script>
+</body>
+</html>

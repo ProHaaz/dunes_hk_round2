@@ -1,0 +1,400 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #000;  
+    background-color: #f0f0f0;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 10px 20px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.5s ease;
+}
+
+
+::-webkit-scrollbar {
+    width: 10px;
+    background-color: gray;
+}
+
+::-webkit-scrollbar-button {
+    background-color: #424242;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #7b7b7b;
+    border-radius: 1em;
+}
+
+::-webkit-scrollbar-track {
+    background-color: #424242;
+}
+
+#Logo {
+    width: 50px;
+    height: auto;
+}
+
+.section1 {
+    display: flex;
+    align-items: center;
+}
+
+/* .chevron {
+    margin-left: 30px;
+}
+
+.problem-list {
+    margin-left: 10px;
+    padding: 5px;
+}
+
+.nb-1 {
+    margin-right: 10px;
+    padding: 5px;
+}
+
+.nb-2 {
+    padding: 5px;
+}
+
+.chevron button {
+    font-size: 1rem;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    color: black;
+    transition: color 0.5s ease;
+}
+
+.chevron:hover {
+    background-color: rgba(0, 0, 0, 0.3);
+    padding: 15px 0px;
+    border-radius: 10px;
+}
+
+.problem-list:hover {
+    background-color: rgba(0, 0, 0, 0.4);
+    border-radius: 5px;
+}
+
+.nb-1:hover {
+    background-color: rgba(0, 0, 0, 0.4);
+    border-radius: 0px 5px 5px 0px;
+}
+
+.nb-2:hover {
+    background-color: rgba(0, 0, 0, 0.4);
+    border-radius: 5px 0px 0px 5px;
+} */
+
+.chevron {
+    margin-left: 20px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-radius: 1em;
+    background: transparent;
+    padding: .2em;
+    transition: .2s ease-in-out;
+}
+
+.fa-chevron-right, .fa-chevron-left {
+    margin: .5em 1em .5em 1em;
+    background-color: transparent;
+}
+
+button {
+    border: none;
+    outline: none;
+    cursor: pointer;
+}
+
+.nxt-bck {
+    height: 100%;
+    background-color: transparent;
+    transition: .2s ease-in-out;
+}
+
+.nb-1 {
+    padding: 6px 10px 7px 14px;
+    border-top-right-radius: 1em;
+    border-bottom-right-radius: 1em;
+}
+
+.nb-2 {
+    padding: 6px 14px 7px 10px;
+    border-top-left-radius: 1em;
+    border-bottom-left-radius: 1em;
+}
+
+.problem-list {
+    font-size: .8em;
+    height: 100%;
+    padding: .5em 1em .5em 1em;
+    border-top-left-radius: .95em;
+    border-bottom-left-radius: .95em;
+    margin-left: 0.1em;
+    background-color: transparent;
+    transition: .2s ease-in-out;
+}
+
+i {
+    background-color: transparent;
+}
+
+.chevron:hover {
+    background-color:rgba(0, 0, 0, 0.2);
+}
+
+.problem-list:hover {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+.nxt-bck:hover {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+#c {
+    font-size: xx-large;
+    font-weight: 600;
+    color: #C23B22;  
+}
+
+.section2 .header-btn {
+    background-color: #6a0dad;
+    color: #fff;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 10px;
+    transition: background-color 0.5s ease;
+}
+
+.section2 .header-btn:hover {
+    background-color: #a32cc4;
+}
+
+.body {
+    display: flex;
+    justify-content: space-around;
+    padding: 20px;
+    margin: 10px;
+}
+
+.desc, .code_res {
+    width: 45%;
+}
+
+.desc-heading {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.desc-heading h3 {
+    margin-top: 0%;
+    margin-bottom: 0%;
+    margin-left: 10px;
+    font-size: 1.5rem;
+    color: #bb86fc;
+}
+
+.emoji {
+    font-size: 1.5rem;
+}
+
+.qstn {
+    font-size: 1.8rem;
+    color: #000;
+    margin-bottom: 10px;
+}
+
+.example {
+    background-color: #fafafa;
+    padding: 10px;
+    border-left: 4px solid #6a0dad;
+    margin-bottom: 15px;
+}
+
+.code {
+    background-color: #2d2d2d;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 2em;
+}
+
+textarea {
+    width: 100%;
+    background-color: #2d2d2d;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    font-family: monospace;
+}
+
+textarea.output {
+    background-color: #1e1e1e;
+    color: #ff5555;
+    resize: none;
+    min-height: 100px;
+}
+
+body.dark {
+    background-color: #121212;
+    color: white;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+body.dark .content body{
+    background-color: #121212;
+    color: white;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+body.dark header {
+    background-color: rgba(50, 50, 50, 0.7);
+    transition: background-color 0.5s ease;
+}
+
+body.dark .section2 .header-btn {
+    background-color: #bb86fc;
+    transition: background-color 0.5s ease;
+}
+
+body.dark .section2 .header-btn:hover {
+    background-color: #6a0dad;
+}
+
+body.dark .qstn, body.dark .desc-heading h3 {
+    color: #bb86fc;
+}
+
+body.dark .example {
+    background-color: #1e1e1e;
+}
+
+body.dark textarea {
+    background-color: #1e1e1e;
+}
+
+body.dark textarea.output {
+    background-color: rgba(50, 50, 50, 0.7);
+    color: #ff6f6f;
+}
+
+#theme-toggle {
+    background-color: rgba(255, 255, 255, 0.7);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #000;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+body.dark #theme-toggle {
+    background-color: rgba(50, 50, 50, 0.7);
+    color: white;
+}
+
+/* body.dark .chevron button {
+    color: white;
+    transition: color 0.5s ease;
+}
+
+body.dark .chevron:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    padding: 15px 0px;
+    border-radius: 10px;
+    transition: background-color 0.5s ease;
+}
+
+body.dark .problem-list:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+    border-radius: 5px;
+}
+
+body.dark .nb-1:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+    border-radius: 0px 5px 5px 0px;
+}
+
+body.dark .nb-2:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+    border-radius: 5px 0px 0px 5px;
+} */
+
+
+
+
+body.dark .chevron {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-radius: 1em;
+    background: transparent;
+    transition: .2s ease-in-out;
+}
+
+body.dark .fa-chevron-right,body.dark  .fa-chevron-left {
+    margin: .5em 1em .5em 1em;
+    background-color: transparent;
+}
+
+
+body.dark .nxt-bck {
+    height: 100%;
+    background-color: transparent;
+    transition: .2s ease-in-out;
+}
+
+body.dark .nb-1 {
+    padding: 6px 10px 7px 14px;
+    border-top-right-radius: 1em;
+    border-bottom-right-radius: 1em;
+}
+
+body.dark .nb-2 {
+    padding: 6px 14px 7px 10px;
+    border-top-left-radius: 1em;
+    border-bottom-left-radius: 1em;
+}
+
+
+
+body.dark .problem-list {
+    color: #ffffff;
+    font-size: .8em;
+    height: 100%;
+    padding: .5em 1em .5em 1em;
+    border-top-left-radius: .95em;
+    border-bottom-left-radius: .95em;
+    margin-left: 0.1em;
+    background-color: transparent;
+    transition: .2s ease-in-out;
+}
+
+
+
+body.dark .chevron:hover {
+    background-color: rgb(56, 56, 56);
+}
+
+body.dark .problem-list:hover {
+    background-color: #595959;
+}
+
+body.dark .nxt-bck:hover {
+    background-color: #595959;
+}
+

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Timer</title>
+</head>
+<body>
+    <p>Start Timer</p>
+    <form action="{% url 'start' %}">
+        <button type="submit">Start</button><br>
+        <button type="submit" formaction="{% url 'restart' %}">Restart</button><br>
+        <button type="submit" formaction="{% url 'stop' %}">Stop</button>
+    </form>
+</body>
+</html>
